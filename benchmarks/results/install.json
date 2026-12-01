@@ -1,0 +1,8 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "isolated_mode": 1,
+  "in_virtual_environment": true,
+  "package_version": "0.2.0",
+  "system_site_packages": false,
+  "package_loaded_from_venv": true
+}

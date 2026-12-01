@@ -1,0 +1,47 @@
+{
+  "symbol": "NVDA",
+  "synthetic": true,
+  "coverage": {
+    "actual_end": "2025-11-28",
+    "actual_start": "2025-01-02",
+    "recent_sessions": 127,
+    "requested_daily_start": "2025-05-30"
+  },
+  "findings": [],
+  "experiment_hash": "5e41bf0b4aeb4115d1b5094e22dcc0b9b6f3e6e454cedab9914a1f74fcb7dde0",
+  "methodology": "rangeforge-0.2.0-talib-seeds",
+  "as_of": "2025-12-01T00:00:00Z",
+  "schema_version": "1.0.0",
+  "report_kind": "compact",
+  "warnings": [
+    "Quarterly expiration research has less than five years of history",
+    "No findings passed the practical-effect, robustness, independence and redundancy gates"
+  ],
+  "headline_metrics": {
+    "mean": 1.297518190711555,
+    "median": 1.223170361505871,
+    "n": 127,
+    "p25": 0.992537067976778,
+    "p75": 1.4960748432092692,
+    "p90": 1.855280466544463
+  },
+  "latest_indicators": {
+    "adr20": 1.6886693647213462,
+    "adr_pct": 1.300180964820303,
+    "atr14": 1.7858332885919885,
+    "atr_pct": 1.3749917518950745,
+    "date": "2025-11-28",
+    "ema5_prior": 130.65880391554228,
+    "range_avg_pct": 1.204650369620896,
+    "range_high_pct": 1.1973947202779942,
+    "range_low_pct": 1.211906018963798
+  },
+  "module_status": {
+    "etf": "computed",
+    "intraday": "exploratory",
+    "range": "computed",
+    "weekly": "computed",
+    "witching": "missing_official_calendar"
+  },
+  "interpretation": "Historical research only; no option profits or executable signals"
+}

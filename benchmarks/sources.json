@@ -1,0 +1,44 @@
+[
+  {
+    "repository": "quantskills/skill-quant-research",
+    "tree_sha": "457cc945d3f9ec587bae637c05e3b9c1e59b5428",
+    "url": "https://github.com/quantskills/skill-quant-research/tree/457cc945d3f9ec587bae637c05e3b9c1e59b5428",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "repository": "tradermonty/claude-trading-skills",
+    "tree_sha": "59c40f057eb2f65f71ff793ba307612e80db10a8",
+    "url": "https://github.com/tradermonty/claude-trading-skills/tree/59c40f057eb2f65f71ff793ba307612e80db10a8",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "repository": "agent-skills-hub/agent-skills-hub",
+    "tree_sha": "4de0019109da789611755d172270012cb3eabc4d",
+    "url": "https://github.com/agent-skills-hub/agent-skills-hub/tree/4de0019109da789611755d172270012cb3eabc4d",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "repository": "kangcodex/finance-skills",
+    "tree_sha": "471b6a738d7a6da27eaa328e3fed4341337dd279",
+    "url": "https://github.com/kangcodex/finance-skills/tree/471b6a738d7a6da27eaa328e3fed4341337dd279",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "repository": "TA-Lib/ta-lib-python",
+    "tree_sha": "130b9e40906f010412e81a2f7a85932d9e7e3874",
+    "url": "https://github.com/TA-Lib/ta-lib-python/tree/130b9e40906f010412e81a2f7a85932d9e7e3874",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "repository": "polakowo/vectorbt",
+    "tree_sha": "16eae937db92ce990db544af5ac9434b1b1f4226",
+    "url": "https://github.com/polakowo/vectorbt/tree/16eae937db92ce990db544af5ac9434b1b1f4226",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "repository": "QuantConnect/Lean",
+    "tree_sha": "24c3588c729f46075806e268bd9525f8aec691d1",
+    "url": "https://github.com/QuantConnect/Lean/tree/24c3588c729f46075806e268bd9525f8aec691d1",
+    "reviewed_on": "2026-12-01"
+  }
+]

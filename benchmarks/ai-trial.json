@@ -1,0 +1,11 @@
+{
+  "status": "not_run",
+  "reason": "User explicitly requested that the AI trial be recorded as not run",
+  "model": null,
+  "pairs": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "tool_calls": null,
+  "unsupported_claims": null,
+  "token_savings": null
+}

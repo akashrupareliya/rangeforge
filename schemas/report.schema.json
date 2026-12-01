@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RANGEFORGE full research report 1.1.0",
+  "type": "object",
+  "required": ["schema_version", "methodology", "experiment_hash", "symbol", "as_of", "synthetic", "coverage", "provenance", "modules", "findings", "warnings", "options_context", "interpretation"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "report_kind": {"const": "full"},
+    "safeguards": {"type": "object", "additionalProperties": {"type": "string"}},
+    "methodology": {"type": "string"},
+    "experiment_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "symbol": {"type": "string"},
+    "as_of": {"type": "string", "format": "date-time"},
+    "synthetic": {"type": "boolean"},
+    "coverage": {"type": "object"},
+    "provenance": {"type": "object"},
+    "dependencies": {"type": "object", "additionalProperties": {"type": "string"}},
+    "modules": {"type": "object", "additionalProperties": false, "properties": {"range": {"type": "object"}, "weekly": {"type": "object"}, "intraday": {"type": "object"}, "etf": {"type": "object"}, "witching": {"type": "object"}}},
+    "findings": {"type": "array", "maxItems": 5, "items": {"type": "object"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "options_context": {"type": "object"},
+    "interpretation": {"type": "string"}
+  }
+}

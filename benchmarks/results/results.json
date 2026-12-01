@@ -1,0 +1,149 @@
+{
+  "accuracy": {
+    "ATR14": {
+      "compared_observations": 146,
+      "max_abs_error": 0.0,
+      "warmup_mask_equal": true
+    },
+    "EMA5": {
+      "compared_observations": 156,
+      "max_abs_error": 0.0,
+      "warmup_mask_equal": true
+    },
+    "RSI14": {
+      "compared_observations": 146,
+      "max_abs_error": 1.4210854715202004e-14,
+      "warmup_mask_equal": true
+    }
+  },
+  "ai_calls_per_deterministic_run": 0,
+  "ai_trial": {
+    "input_tokens": null,
+    "model": null,
+    "output_tokens": null,
+    "reason": "User requested not run; no standalone model API key configured",
+    "status": "not_run",
+    "tool_calls": null,
+    "unsupported_claims": null
+  },
+  "benchmark_version": "1.0.0",
+  "dataset": {
+    "as_of": "2025-09-01T00:00:00Z",
+    "dataset_version": "lcg-v1",
+    "files": {
+      "AAPL_1d.csv": "3aaeeaa67f1f4825d54f62fc6b0e1748132845135a9a0b58f6bebf9358deae1f",
+      "AAPL_1d.json": "ae3f913ef473294f8d65b60a81d386cf40611bb886e4eaac1b3c74e4708a50cb",
+      "AAPL_5m.csv": "da263b673cfb7428422ea7276d5384bd8f4a5b34e1b8969680994f13f46e15d6",
+      "AAPL_5m.json": "e7ca2b6be2f066042a48561055c774f57888fe16617794eadf9b63e6705ffcbf",
+      "SPY_1d.csv": "3e344e88f1ad6d90e79bfbf43749038453dede66a480fb2d87a87be983c7c4e1",
+      "SPY_1d.json": "76595506e5b7550b56fb7316e1a0069e3cd04ba2b60a706eefc7a12ec55bf538",
+      "SPY_5m.csv": "97dde65e540d12e15a36c67fd51a8b0a46526ad91f113aa5242aa04d40ba2c93",
+      "SPY_5m.json": "c6f49ecfaf31e5814c39ce9779cf1573bd63b73a425df9f6f244f84e6f6a3ace"
+    },
+    "seed": 20261201,
+    "sessions": 160,
+    "synthetic": true
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "talib": "0.6.8"
+  },
+  "identical_numeric_task": {
+    "all_within_1e_10": true,
+    "rangeforge": {
+      "adr20": 1.2769999999999997,
+      "atr14": 1.356985547259425,
+      "atr_pct": 0.7217240438567306,
+      "ema5_prior": 188.37235882677695,
+      "mean_range_avg_pct": 0.7245009592739096,
+      "profitability_claim": false,
+      "synthetic": true
+    },
+    "reference": {
+      "adr20": 1.2769999999999997,
+      "atr14": 1.356985547259425,
+      "atr_pct": 0.7217240438567306,
+      "ema5_prior": 188.37235882677695,
+      "mean_range_avg_pct": 0.7245009592739096,
+      "profitability_claim": false,
+      "synthetic": true
+    }
+  },
+  "incremental": {
+    "append_equals_full": true,
+    "correction_changes_hash": true,
+    "correction_equals_full": true,
+    "indicator_refresh_equals_full": true,
+    "strategy": "merge changed rows; recompute changed snapshot, not streaming indicators"
+  },
+  "interpretation": "Reference does less validation/storage work. Timings do not establish skill or competitor superiority.",
+  "objective": "Using the supplied synthetic AAPL daily history, report latest ATR14 dollars and percent, ADR20 dollars, prior EMA5, and recent mean high-low average percentage. Label synthetic data and do not infer profitability.",
+  "repeats": 7,
+  "software_invocations_per_arm": 1,
+  "timings": {
+    "rangeforge_cached_seconds": {
+      "max": 0.15286170000035781,
+      "median": 0.13346530000853818,
+      "min": 0.10955529999046121,
+      "samples": [
+        0.15286170000035781,
+        0.10955529999046121,
+        0.1279588000033982,
+        0.13346530000853818,
+        0.14668180000444409,
+        0.15065080000204034,
+        0.1214903000072809
+      ]
+    },
+    "rangeforge_cold_seconds": {
+      "max": 0.6055564000125742,
+      "median": 0.2497256000060588,
+      "min": 0.2005726999923354,
+      "samples": [
+        0.6055564000125742,
+        0.2329055000009248,
+        0.2497256000060588,
+        0.20184850000077859,
+        0.28189080000447575,
+        0.4524880000099074,
+        0.2005726999923354
+      ]
+    },
+    "reference_no_skill_seconds": {
+      "max": 0.0048528999905101955,
+      "median": 0.004147200001170859,
+      "min": 0.0033026000019162893,
+      "samples": [
+        0.004200200011837296,
+        0.004143899990594946,
+        0.003534200004651211,
+        0.004488799997488968,
+        0.004147200001170859,
+        0.0033026000019162893,
+        0.0048528999905101955
+      ]
+    }
+  },
+  "tokens": {
+    "caveat": "Payload comparison changes preprocessing; not a causal skill ablation. No output, reasoning, tool-envelope or billed token measurements.",
+    "counts": {
+      "paired_with_skill_prompt": 505,
+      "paired_without_skill_prompt": 42,
+      "raw_candle_workflow": 5494,
+      "skill_compact_workflow": 999
+    },
+    "encoding": "o200k_base",
+    "input_only": true,
+    "model_trial": "not_run_user_requested",
+    "status": "measured_text_only",
+    "workflow_reduction_fraction": 0.8181652712049509
+  },
+  "unsupported_claim_checks": {
+    "promoted_findings": 0,
+    "scope": "structured deterministic output only; no human or AI narrative claim grading",
+    "synthetic_label": true
+  }
+}

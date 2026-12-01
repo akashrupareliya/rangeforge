@@ -1,0 +1,179 @@
+{
+  "as_of": "2025-09-01T00:00:00Z",
+  "coverage": {
+    "actual_end": "2025-08-22",
+    "actual_start": "2025-01-02",
+    "recent_sessions": 122,
+    "requested_daily_start": "2025-02-28"
+  },
+  "dependencies": {
+    "duckdb": "1.2.2",
+    "exchange-calendars": "4.13.4",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1"
+  },
+  "experiment_hash": "cc8a2b944635a364b591b5371010f0ece76962ce6d7e07e6dbfd4ea02a0f1f5f",
+  "findings": [],
+  "interpretation": "Historical research only; no option profits or executable signals",
+  "methodology": "rangeforge-0.2.0-talib-seeds",
+  "modules": {
+    "range": {
+      "adr_pct": {
+        "mean": 0.7279841047742659,
+        "median": 0.723203391272542,
+        "n": 122,
+        "p25": 0.7061077680377211,
+        "p75": 0.7454538286261715,
+        "p90": 0.7761395225618056
+      },
+      "atr_pct": {
+        "mean": 0.740867861051008,
+        "median": 0.7396398159139095,
+        "n": 122,
+        "p25": 0.7185432770638601,
+        "p75": 0.7630871255444646,
+        "p90": 0.7766790938076467
+      },
+      "down_pct": {
+        "mean": 0.3743081249044197,
+        "median": 0.34579550602411446,
+        "n": 122,
+        "p25": 0.1939891454974184,
+        "p75": 0.5102302565734043,
+        "p90": 0.7137302420180077
+      },
+      "gap_pct": {
+        "mean": -0.01507550649005582,
+        "median": -0.018540875972494764,
+        "n": 122,
+        "p25": -0.14281208175429827,
+        "p75": 0.11034628535039337,
+        "p90": 0.2039821615079851
+      },
+      "latest": {
+        "adr20": 1.2769999999999997,
+        "adr_pct": 0.6791830656313157,
+        "atr14": 1.356985547259425,
+        "atr_pct": 0.7217240438567306,
+        "date": "2025-08-22",
+        "ema5_prior": 188.37235882677695,
+        "range_avg_pct": 0.5627267566283065,
+        "range_high_pct": 0.5611434621492866,
+        "range_low_pct": 0.5643100511073266
+      },
+      "oc_pct": {
+        "mean": -0.023912348421408915,
+        "median": -0.04975819807318538,
+        "n": 122,
+        "p25": -0.2667786615001305,
+        "p75": 0.20426334930882528,
+        "p90": 0.546109327050235
+      },
+      "range_avg_pct": {
+        "mean": 0.7245009592739096,
+        "median": 0.7016933313283297,
+        "n": 122,
+        "p25": 0.5895341799641809,
+        "p75": 0.8360800093100027,
+        "p90": 1.0056650945372216
+      },
+      "threshold_frequency": [
+        {
+          "down": 0.639344262295082,
+          "either": 0.9836065573770492,
+          "n": 122,
+          "threshold_pct": 0.25,
+          "up": 0.5491803278688525
+        },
+        {
+          "down": 0.2540983606557377,
+          "either": 0.47540983606557374,
+          "n": 122,
+          "threshold_pct": 0.5,
+          "up": 0.22131147540983606
+        },
+        {
+          "down": 0.09016393442622951,
+          "either": 0.1885245901639344,
+          "n": 122,
+          "threshold_pct": 0.75,
+          "up": 0.09836065573770492
+        },
+        {
+          "down": 0.01639344262295082,
+          "either": 0.03278688524590164,
+          "n": 122,
+          "threshold_pct": 1.0,
+          "up": 0.01639344262295082
+        },
+        {
+          "down": 0.0,
+          "either": 0.0,
+          "n": 122,
+          "threshold_pct": 1.5,
+          "up": 0.0
+        },
+        {
+          "down": 0.0,
+          "either": 0.0,
+          "n": 122,
+          "threshold_pct": 2.0,
+          "up": 0.0
+        },
+        {
+          "down": 0.0,
+          "either": 0.0,
+          "n": 122,
+          "threshold_pct": 3.0,
+          "up": 0.0
+        }
+      ],
+      "up_pct": {
+        "mean": 0.35011487338928216,
+        "median": 0.2913831867007383,
+        "n": 122,
+        "p25": 0.16555740351017628,
+        "p75": 0.4830114709496013,
+        "p90": 0.7262211643896563
+      }
+    }
+  },
+  "options_context": {
+    "absolute_delta": [
+      0.5,
+      0.65
+    ],
+    "dte": [
+      3,
+      7
+    ],
+    "use": "context only"
+  },
+  "provenance": {
+    "AAPL_1d": {
+      "adjustment": "split_adjusted_ohlcv",
+      "interval": "1d",
+      "retrieved_at": "2025-09-01T00:00:00Z",
+      "source": "RANGEFORGE benchmark LCG v1",
+      "symbol": "AAPL",
+      "synthetic": true,
+      "timestamp_convention": "bar_end"
+    }
+  },
+  "report_kind": "full",
+  "safeguards": {
+    "confirmation": "expanding OOS is research evidence, not untouched final confirmation",
+    "corporate_actions": "provider assertion, not independently verified",
+    "execution_costs": "not modeled; no execution or profitability inference",
+    "multiplicity": "within-run family only; human prior searches not counted",
+    "point_in_time_features": "prior completed daily / completed hourly observations",
+    "selection": "configured tickers; no survivorship-free universe claim"
+  },
+  "schema_version": "1.1.0",
+  "symbol": "AAPL",
+  "synthetic": true,
+  "warnings": [
+    "AAPL_1d: Historical/stale dataset: latest session is 9 calendar days before as_of",
+    "No findings passed the practical-effect, robustness, independence and redundancy gates"
+  ]
+}

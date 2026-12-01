@@ -1,0 +1,8 @@
+{
+  "etf_map": {
+    "AAPL": ["QQQ", "SPY", "XLK"],
+    "NVDA": ["QQQ", "SPY", "SOXX", "SMH", "SOXL"],
+    "AMD": ["QQQ", "SPY", "SOXX", "SMH"],
+    "TSLA": ["QQQ", "SPY", "XLY"]
+  }
+}

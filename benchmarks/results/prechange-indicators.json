@@ -1,0 +1,12 @@
+{
+  "talib": "0.6.8",
+  "atr_max_abs_error": 0.01936987896818909,
+  "ema_max_abs_error": 0.11050761766234984,
+  "rsi_max_abs_error": 1.4210854715202004e-14,
+  "flat_rsi_rangeforge": 50.0,
+  "flat_rsi_talib": 0.0,
+  "dataset_sha256": "e152aa37e6826bb093327d9f99fea9b292118e7f21fde3d3840fa089eb01c5f2",
+  "dataset": "synthetic_demo.py AAPL_1d, seed 100, 228 sessions",
+  "methodology": "rangeforge-0.1.0",
+  "note": "Pre-change observation; current benchmark uses a separate fixed LCG fixture"
+}

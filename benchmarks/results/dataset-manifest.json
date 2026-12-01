@@ -1,0 +1,17 @@
+{
+  "as_of": "2025-09-01T00:00:00Z",
+  "dataset_version": "lcg-v1",
+  "files": {
+    "AAPL_1d.csv": "3aaeeaa67f1f4825d54f62fc6b0e1748132845135a9a0b58f6bebf9358deae1f",
+    "AAPL_1d.json": "ae3f913ef473294f8d65b60a81d386cf40611bb886e4eaac1b3c74e4708a50cb",
+    "AAPL_5m.csv": "da263b673cfb7428422ea7276d5384bd8f4a5b34e1b8969680994f13f46e15d6",
+    "AAPL_5m.json": "e7ca2b6be2f066042a48561055c774f57888fe16617794eadf9b63e6705ffcbf",
+    "SPY_1d.csv": "3e344e88f1ad6d90e79bfbf43749038453dede66a480fb2d87a87be983c7c4e1",
+    "SPY_1d.json": "76595506e5b7550b56fb7316e1a0069e3cd04ba2b60a706eefc7a12ec55bf538",
+    "SPY_5m.csv": "97dde65e540d12e15a36c67fd51a8b0a46526ad91f113aa5242aa04d40ba2c93",
+    "SPY_5m.json": "c6f49ecfaf31e5814c39ce9779cf1573bd63b73a425df9f6f244f84e6f6a3ace"
+  },
+  "seed": 20261201,
+  "sessions": 160,
+  "synthetic": true
+}

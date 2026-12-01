@@ -1,0 +1,43 @@
+{
+  "as_of": "2025-09-01T00:00:00Z",
+  "coverage": {
+    "actual_end": "2025-08-22",
+    "actual_start": "2025-01-02",
+    "recent_sessions": 122,
+    "requested_daily_start": "2025-02-28"
+  },
+  "experiment_hash": "cc8a2b944635a364b591b5371010f0ece76962ce6d7e07e6dbfd4ea02a0f1f5f",
+  "findings": [],
+  "headline_metrics": {
+    "mean": 0.7245009592739096,
+    "median": 0.7016933313283297,
+    "n": 122,
+    "p25": 0.5895341799641809,
+    "p75": 0.8360800093100027,
+    "p90": 1.0056650945372216
+  },
+  "interpretation": "Historical research only; no option profits or executable signals",
+  "latest_indicators": {
+    "adr20": 1.2769999999999997,
+    "adr_pct": 0.6791830656313157,
+    "atr14": 1.356985547259425,
+    "atr_pct": 0.7217240438567306,
+    "date": "2025-08-22",
+    "ema5_prior": 188.37235882677695,
+    "range_avg_pct": 0.5627267566283065,
+    "range_high_pct": 0.5611434621492866,
+    "range_low_pct": 0.5643100511073266
+  },
+  "methodology": "rangeforge-0.2.0-talib-seeds",
+  "module_status": {
+    "range": "computed"
+  },
+  "report_kind": "compact",
+  "schema_version": "1.0.0",
+  "symbol": "AAPL",
+  "synthetic": true,
+  "warnings": [
+    "AAPL_1d: Historical/stale dataset: latest session is 9 calendar days before as_of",
+    "No findings passed the practical-effect, robustness, independence and redundancy gates"
+  ]
+}

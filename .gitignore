@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+data/
+vault/
+*.parquet
+*.duckdb*
+.env*
+dist/
+build/
+
+*.log
+.venv-old/
+.streamlit/secrets.toml
+

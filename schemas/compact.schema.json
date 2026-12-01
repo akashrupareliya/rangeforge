@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TradeForge-compatible RangeForge compact research payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "report_kind", "symbol", "synthetic", "experiment_hash", "methodology", "as_of", "coverage", "findings", "warnings", "headline_metrics", "latest_indicators", "module_status", "interpretation"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "report_kind": {"const": "compact"},
+    "symbol": {"type": "string"}, "synthetic": {"type": "boolean"},
+    "experiment_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "methodology": {"type": "string"}, "as_of": {"type": "string", "format": "date-time"},
+    "coverage": {"type": "object"}, "findings": {"type": "array", "maxItems": 5, "items": {"type": "object"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "headline_metrics": {"type": "object", "additionalProperties": {"type": ["number", "null"]}},
+    "latest_indicators": {"type": "object", "additionalProperties": {"type": ["number", "null", "string"]}},
+    "module_status": {"type": "object", "additionalProperties": {"type": "string"}},
+    "interpretation": {"type": "string"}
+  }
+}

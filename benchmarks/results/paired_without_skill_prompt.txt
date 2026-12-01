@@ -1,0 +1,1 @@
+Using the supplied synthetic AAPL daily history, report latest ATR14 dollars and percent, ADR20 dollars, prior EMA5, and recent mean high-low average percentage. Label synthetic data and do not infer profitability.

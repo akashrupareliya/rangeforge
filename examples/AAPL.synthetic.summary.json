@@ -1,0 +1,47 @@
+{
+  "symbol": "AAPL",
+  "synthetic": true,
+  "coverage": {
+    "actual_end": "2025-11-28",
+    "actual_start": "2025-01-02",
+    "recent_sessions": 127,
+    "requested_daily_start": "2025-05-30"
+  },
+  "findings": [],
+  "experiment_hash": "03cdbba234a87895a5022b925886c784a731ad769ec46848a91c55069aa9c7f3",
+  "methodology": "rangeforge-0.2.0-talib-seeds",
+  "as_of": "2025-12-01T00:00:00Z",
+  "schema_version": "1.0.0",
+  "report_kind": "compact",
+  "warnings": [
+    "Quarterly expiration research has less than five years of history",
+    "No findings passed the practical-effect, robustness, independence and redundancy gates"
+  ],
+  "headline_metrics": {
+    "mean": 1.1950758832714121,
+    "median": 1.1138072016317917,
+    "n": 127,
+    "p25": 0.9533457271373142,
+    "p75": 1.3910850170729532,
+    "p90": 1.637450950531584
+  },
+  "latest_indicators": {
+    "adr20": 1.1088518491525896,
+    "adr_pct": 1.1355117091528313,
+    "atr14": 1.1123504391395456,
+    "atr_pct": 1.1390944149027016,
+    "date": "2025-11-28",
+    "ema5_prior": 98.3281208971555,
+    "range_avg_pct": 0.636588452780317,
+    "range_high_pct": 0.6345622490167592,
+    "range_low_pct": 0.6386146565438746
+  },
+  "module_status": {
+    "etf": "computed",
+    "intraday": "exploratory",
+    "range": "computed",
+    "weekly": "computed",
+    "witching": "missing_official_calendar"
+  },
+  "interpretation": "Historical research only; no option profits or executable signals"
+}
