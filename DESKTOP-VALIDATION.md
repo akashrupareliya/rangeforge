@@ -30,4 +30,4 @@ All test prices are explicitly synthetic. No licensed real-market history, indep
 
 BENCHMARK.md preserves the previous competitor review and EVALS.md its protocol. Competitor platforms and a same-model AI skill trial were not run for this desktop release. No superiority claim is supported.
 
-**GitHub publication pending authentication.** Connected tools do not expose repository creation, local gh authentication is invalid, and the browser requires sign-in. No remote repo URL or remote commit is claimed. The portable release and local Git commit are the available deliverables until secure authentication is completed.
+**GitHub source upload pending CLI authorization.** The repository was created through the authenticated browser as private at https://github.com/akashrupareliya/rangeforge. The connected GitHub tool returns 404 for this newly created private repository. Official GitHub CLI device authentication reached a consent page requesting additional workflow-file permission; that requires the user to authorize it. The repository is currently empty: no remote source commit is claimed. The verified portable release and local Git commit are ready.

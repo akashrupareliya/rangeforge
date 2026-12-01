@@ -13,4 +13,3 @@ build/
 *.log
 .venv-old/
 .streamlit/secrets.toml
-

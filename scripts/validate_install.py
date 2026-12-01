@@ -20,4 +20,3 @@ with tempfile.TemporaryDirectory(prefix='rangeforge-check-') as temp:
     assert first==second and first['synthetic']
     assert not first['findings']
 print('PASS: imports, synthetic research, cache round trip; no AI calls.')
-

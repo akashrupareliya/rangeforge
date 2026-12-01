@@ -21,4 +21,3 @@ Options context is only absolute delta 0.50–0.65 and 3–7 DTE. Do not fetch c
 Installation, runnable examples and test commands: [README](README.md). Do not describe this release as production-certified: review the recorded validation and remaining limitations.
 
 For benchmarking or claims about skill quality, use [EVALS.md](EVALS.md). Distinguish numerical oracle checks, input-text token counts and real same-model trials; a not-run trial provides no measured model advantage.
-
