@@ -2,9 +2,9 @@
 
 Intended owner verified through the connected account: **akashrupareliya**. Intended repository: **rangeforge**, private.
 
-The private repository has been created at https://github.com/akashrupareliya/rangeforge. Source upload is pending secure GitHub CLI authorization. The current connector cannot access the new private repository. Do not paste passwords, personal access tokens, MFA codes or recovery codes into chat or files.
+Source publication is verified at https://github.com/akashrupareliya/rangeforge, owned by akashrupareliya and private. GitHub CLI was securely authenticated through the official browser flow. Do not paste passwords, personal access tokens, MFA codes or recovery codes into chat or files.
 
-If completing publication locally, use the official GitHub CLI browser flow:
+For future authentication renewal, use the official GitHub CLI browser flow:
 
 ```text
 gh auth login --hostname github.com --git-protocol https --web
@@ -14,7 +14,6 @@ gh api user --jq .login
 Verify the returned owner is the intended account before publishing. From this repository folder, after tests and a local commit:
 
 ```text
-git remote add origin https://github.com/akashrupareliya/rangeforge.git
 git push -u origin main
 gh repo view --json nameWithOwner,isPrivate,url
 git rev-parse HEAD
