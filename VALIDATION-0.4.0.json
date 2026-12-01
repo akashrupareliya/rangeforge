@@ -1,0 +1,118 @@
+{
+  "version": "0.4.0",
+  "date": "2026-12-01",
+  "regression": {
+    "passed": 62,
+    "seconds": 131.88
+  },
+  "live_daily_and_optional_intraday": [
+    {
+      "ticker": "GOOGL",
+      "daily_success": true,
+      "synthetic": false,
+      "intraday_status": "missing_data",
+      "coverage": {
+        "requested_daily_start": "2026-06-01",
+        "actual_start": "2025-11-13",
+        "actual_end": "2026-12-01",
+        "recent_sessions": 128
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "daily_success": true,
+      "synthetic": false,
+      "intraday_status": "missing_data",
+      "coverage": {
+        "requested_daily_start": "2026-06-01",
+        "actual_start": "2025-11-13",
+        "actual_end": "2026-12-01",
+        "recent_sessions": 128
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "daily_success": true,
+      "synthetic": false,
+      "intraday_status": "missing_data",
+      "coverage": {
+        "requested_daily_start": "2026-06-01",
+        "actual_start": "2025-11-13",
+        "actual_end": "2026-12-01",
+        "recent_sessions": 128
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "daily_success": true,
+      "synthetic": false,
+      "intraday_status": "missing_data",
+      "coverage": {
+        "requested_daily_start": "2026-06-01",
+        "actual_start": "2025-11-13",
+        "actual_end": "2026-12-01",
+        "recent_sessions": 128
+      }
+    },
+    {
+      "ticker": "SPY",
+      "daily_success": true,
+      "synthetic": false,
+      "intraday_status": "missing_data",
+      "coverage": {
+        "requested_daily_start": "2026-06-01",
+        "actual_start": "2025-11-13",
+        "actual_end": "2026-12-01",
+        "recent_sessions": 128
+      }
+    },
+    {
+      "ticker": "QQQ",
+      "daily_success": true,
+      "synthetic": false,
+      "intraday_status": "missing_data",
+      "coverage": {
+        "requested_daily_start": "2026-06-01",
+        "actual_start": "2025-11-13",
+        "actual_end": "2026-12-01",
+        "recent_sessions": 128
+      }
+    },
+    {
+      "ticker": "SOXX",
+      "daily_success": true,
+      "synthetic": false,
+      "intraday_status": "missing_data",
+      "coverage": {
+        "requested_daily_start": "2026-06-01",
+        "actual_start": "2025-11-13",
+        "actual_end": "2026-12-01",
+        "recent_sessions": 128
+      }
+    }
+  ],
+  "relocated_windows": {
+    "fresh_environment_install": true,
+    "empty_data_directory": true,
+    "http_daily_tickers": [
+      "GOOGL",
+      "AAPL",
+      "NVDA",
+      "TSLA",
+      "SPY",
+      "QQQ",
+      "SOXX"
+    ],
+    "cache_reuse": true,
+    "incremental_refresh": true,
+    "detailed_export": true,
+    "live_yahoo_chart_fallback": true,
+    "idempotent_reinstall": true
+  },
+  "browser": {
+    "research": true,
+    "refresh": true,
+    "progress": true,
+    "provenance": true
+  }
+}

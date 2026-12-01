@@ -1,3 +1,9 @@
+# Automatic historical data (0.4)
+
+The desktop defaults to Yahoo Finance through yfinance, then an alternate Yahoo chart transport. Missing directories and validated history caches are created automatically. Set RANGEFORGE_DATA_DIR or the folder field to change storage; relative paths resolve beside the app. Research reuses cache; Refresh Data rechecks recent completed sessions and missing coverage. Five-minute history is limited to about 60 calendar days and hourly history to about 730, subject to provider availability. Only complete regular sessions pass validation. Daily research continues when optional intraday data is unavailable. See ../PROVIDER-VALIDATION.md.
+
+## Advanced local import contract
+
 # Input contract
 
 Use `SYMBOL_1d.csv` / `SYMBOL_5m.csv` (or `.parquet`) alongside same-stem `.json` metadata. Parquet takes precedence if both exist. Daily columns: `date,open,high,low,close,volume`. Dates are YYYY-MM-DD exchange session labels. Intraday uses `timestamp` in place of date, with explicit timezone and **bar-end** labels. Five-minute bars must span the full regular session, including early closes, and no extended hours. Missing sessions, duplicates, off-grid timestamps and incomplete sessions fail validation. Never interpolate prices.

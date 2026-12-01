@@ -4,7 +4,7 @@ import importlib.metadata
 import pandas as pd
 from . import METHODOLOGY
 from .data import LocalProvider,validate,calendar,reconcile
-from .metrics import daily,distribution,weekly
+from .metrics import daily,distribution,weekly,rsi
 from .intraday import analyze,summaries
 from .relationships import pair,experiments,partial_correlation,conditional_outcomes,lead_lag,redundancy
 from .evidence import filter_findings
@@ -20,7 +20,7 @@ DEFAULT_MAP={'AAPL':['QQQ','SPY','XLK'],'NVDA':['QQQ','SPY','SOXX','SMH','SOXL']
              'COIN':['QQQ','SPY','IBIT','BITQ'],'IWM':['SPY','QQQ']}
 
 
-def run(data, symbol, as_of, vault, modules=None, config=None, expiration_file=None):
+def run(data, symbol, as_of, vault, modules=None, config=None, expiration_file=None, provider=None):
     modules=['range','weekly','etf','intraday','witching'] if modules is None else modules
     if not modules: raise ValueError('Select at least one research module')
     if not set(modules)<= {'range','weekly','etf','intraday','witching'}:
@@ -29,13 +29,13 @@ def run(data, symbol, as_of, vault, modules=None, config=None, expiration_file=N
     months=config.get('lookback_months',6)
     if isinstance(months,bool) or months not in (1,3,6,12,24,60):
         raise ValueError('Lookback must be 1, 3, 6, 12, 24 or 60 months')
-    provider=LocalProvider(data)
+    provider=provider or LocalProvider(data)
     frames,metadata,warnings={},{},[]
     symbols=[symbol]+config.get('etf_map',DEFAULT_MAP).get(symbol,[]) if 'etf' in modules else [symbol]
     if 'witching' in modules and 'SPY' not in symbols and symbol!='SPY':
         symbols.append('SPY')
     for sym in dict.fromkeys(symbols):
-        for interval in ['1d','5m'] if 'intraday' in modules else ['1d']:
+        for interval in (['1d','5m']+(['1h'] if config.get('download_hourly') else [])) if 'intraday' in modules else ['1d']:
             key=f'{sym}_{interval}'
             try:
                 raw,meta=provider.load(sym,interval)
@@ -44,13 +44,23 @@ def run(data, symbol, as_of, vault, modules=None, config=None, expiration_file=N
                 warnings.append(f'Missing dataset: {key}')
                 continue
             if meta['symbol']!=sym: raise ValueError('Provenance symbol mismatch')
-            d,schedule,issues=validate(raw,meta,interval,as_of)
+            try:
+                d,schedule,issues=validate(raw,meta,interval,as_of)
+            except (ValueError,KeyError) as exc:
+                if not config.get('optional_data_failures') or (sym==symbol and interval=='1d'): raise
+                warnings.append(f'Unavailable {key}: {exc}')
+                continue
             frames[key],metadata[key]=d,meta
             warnings.extend(f'{key}: {s}' for s in issues)
     events=pd.read_csv(expiration_file,dtype=str) if expiration_file else None
     for sym in symbols:
         if f'{sym}_1d' in frames and f'{sym}_5m' in frames:
-            warnings.extend(reconcile(frames[f'{sym}_1d'],frames[f'{sym}_5m']))
+            try:
+                warnings.extend(reconcile(frames[f'{sym}_1d'],frames[f'{sym}_5m']))
+            except ValueError as exc:
+                if not config.get('optional_data_failures'): raise
+                warnings.append(f'Intraday unavailable for {sym}: {exc}')
+                frames.pop(f'{sym}_5m');metadata.pop(f'{sym}_5m',None)
     if events is not None: frames['expiration_calendar']=events
     versions={name:importlib.metadata.version(name) for name in ['numpy','pandas','duckdb','exchange-calendars']}
     settings=dict(config=config,modules=modules,symbol=symbol,as_of=as_of,provenance=metadata,dependencies=versions)
@@ -109,6 +119,12 @@ def run(data, symbol, as_of, vault, modules=None, config=None, expiration_file=N
                     report['modules']['intraday']['signal_experiments']=signal_research(intra[symbol])
                 if len(rows)<60: warnings.append('Intraday coverage below 60 sessions')
             else: report['modules']['intraday']={'status':'missing_data'}
+            hour_key=f'{symbol}_1h'
+            if hour_key in frames:
+                hours=frames[hour_key].copy()
+                hours['rsi14']=rsi(hours.close)
+                tables[f'{symbol}_hourly']=hours
+                report['modules']['intraday']['hourly_history']={'status':'descriptive_only','bars':len(hours),'start':hours.timestamp.iloc[0],'end':hours.timestamp.iloc[-1],'latest_rsi14':hours.rsi14.iloc[-1],'note':'Independent complete hourly bars; never substituted for five-minute timing or predictive experiments.'}
         if 'etf' in modules:
             relationships={}
             for sym in symbols[1:]:

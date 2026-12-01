@@ -4,6 +4,9 @@ from pathlib import Path
 import tempfile
 import numpy as np
 import http.server
+import yfinance
+from rangeforge.market_data import valid_symbol
+assert valid_symbol("GOOGL") and valid_symbol("BRK-B")
 from rangeforge.metrics import daily
 from rangeforge.engine import run
 from rangeforge.data import LocalProvider

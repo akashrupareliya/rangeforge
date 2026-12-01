@@ -1,66 +1,54 @@
-# RangeForge — local Windows research
+# RangeForge 0.4 — automatic historical research
 
-**Version 0.3.0 · Research. Refine. Validate.**
+Enter a US stock or ETF ticker and click **Research**. The app downloads missing history from Yahoo Finance, includes applicable benchmark ETFs, caches validated data and calculates research locally. No AI key or model API is used.
 
-A lightweight local browser application using the existing RangeForge Python engine and Agent Skill. Routine research makes **zero AI calls**. No API key, admin rights, PowerShell activation, Git or subscription is required. Internet is needed to install dependencies; research itself reads local files.
+## Install and launch on Windows
 
-## Double-click setup
+1. Install 64-bit Python **3.11–3.13** from https://www.python.org/downloads/windows/ and enable the Python launcher or PATH option.
+2. Extract the Windows ZIP into a writable folder. Do not run inside the ZIP.
+3. Double-click **Install-RangeForge.bat**, then **Launch-RangeForge.bat**.
+4. Leave **Automatic · Yahoo Finance** selected, enter a ticker and click **Research**. No JSON files or data preparation are needed.
 
-1. Install **64-bit Python 3.11–3.13** from [python.org](https://www.python.org/downloads/windows/). Python 3.12 is the tested version. Enable the Python launcher or **Add Python to PATH**.
-2. Extract the ZIP into a writable folder, for example `Documents\RangeForge`. Do not run inside the ZIP, Program Files, or a network share.
-3. Double-click **Install-RangeForge.bat**. Wait for “Installation verified.” It creates `.venv`, installs bounded dependencies, checks dependency compatibility, runs synthetic research and verifies caching. Repeating it repairs/reuses the same environment and preserves data.
-4. Double-click **Launch-RangeForge.bat**. Your browser opens at `127.0.0.1` on an available local port. Keep the launcher window open. Press **Ctrl+C** there to stop.
-5. To try the app, explicitly select **Synthetic demo**, choose AAPL or NVDA, then **Run / refresh research**. Demo data is generated locally and conspicuously labeled.
-6. For real research select **Local market data**, enter your authorized data folder and cutoff, choose modules, then run. No market history is bundled or automatically downloaded. Follow [the data setup guide](references/data.md), also available inside the app.
+The installer is repeatable, creates an isolated environment and validates imports, offline calculations and caching. It needs internet for initial dependency installation. No administrator rights or PowerShell activation are required. The app opens a loopback-only browser address. Keep its console window open; Ctrl+C stops it.
 
-If no supported Python is found, the installer explains how to install it. A custom Python path can be supplied through `RANGEFORGE_PYTHON`. This was used to test with this computer's bundled CPython. No machine-specific path is embedded in the release.
+## Automatic data architecture
 
-## What you can research
+- Default provider: **Yahoo Finance through yfinance 0.2.66**. An alternate Yahoo chart endpoint is attempted if the first adapter fails or returns invalid data. Both use Yahoo upstream; this is transport fallback, not a guarantee of independent-source availability. Network failures and invalid tickers produce clear errors or explicitly stale cached data, never generated prices.
+- The provider list is configurable with `RANGEFORGE_PROVIDERS=yfinance,yahoo-chart` (default), `yfinance`, or `yahoo-chart`.
+- Default storage is **data/market relative to the extracted application**. Directories are created automatically. Set `RANGEFORGE_DATA_DIR` or the advanced data-folder field to reuse a persistent folder across versions. Relative paths resolve beside the application, not against the current terminal directory.
+- Each ticker/interval has an atomic local cache with provenance, retrieval time, requested coverage and an integrity digest. Research reuses available observations. Missing ranges are fetched; a short recent overlap checks revisions when a new session appears, after 24 hours, or when **Refresh Data** is clicked. Split-adjustment changes invalidate affected history and trigger a rebuild rather than mixing price bases.
+- Short unavailable prefixes (for example, pre-IPO history) are not repeatedly requested on every click. Provider failures do not overwrite a usable cache. Stale-cache use is explicitly labeled.
+- Daily requests include **200 extra calendar days** of warm-up before the chosen lookback. Quarterly-expiration mode requests at least five years plus warm-up; its event calendar still requires verified dates.
+- Benchmarks download automatically. Known mappings include GOOGL → QQQ/SPY/XLC; AAPL → QQQ/SPY/XLK; NVDA → QQQ/SPY/SOXX/SMH/SOXL; TSLA → QQQ/SPY/XLY. Other US stocks/ETFs default to SPY/QQQ, excluding the target itself. Overrides are supported. Mappings are research associations, not point-in-time holdings assertions.
 
-- **RangeIQ:** Wilder ATR14, ADR20, explicitly defined range percentages and directional threshold frequencies.
-- **WeekPulse:** weekday distributions and weekly ranges, with incomplete weeks marked.
-- **MarketSync:** configurable ETF mapping, return correlations, exploratory lead–lag and separate forward/out-of-sample experiments. Forward experiments require both ETF and intraday modules and corresponding datasets.
-- **TimeEdge:** complete 5-minute regular-session timing and post-entry movement. Uses up to 120 sessions inside your lookback.
-- **WitchWatch:** quarterly expiration research on all supplied history, with an independently verified event CSV. No dates are silently fabricated; missing calendar means unavailable results. Five years of history is preferred.
-- **Optional indicator studies:** the inherited bounded RSI/VWAP experiments. EMA context remains in the engine; this release does not claim an exhaustive indicator laboratory.
-- **ResearchVault / EvidenceGuard:** provenance, integrity-checked caching, practical-effect and robustness gates, detailed JSON and CSV-table ZIP exports.
+## Coverage and safeguards
 
-Lookback options are 1, 3, 6, 12, 24 or 60 months. Daily indicators retain older supplied data for warm-up. “Months” here selects a historical window; there is **no monthly or month-end analysis module**. Missing warm-up values remain blank. Range and weekday results describe history and are not promoted as predictive findings.
+Yahoo generally limits five-minute data to the recent **60 calendar days**, and hourly data to approximately **730 days**. The adapter stays inside these limits; actual delivered coverage may be shorter. Only complete regular exchange sessions are analyzed, with a 20-minute post-close availability buffer. DST, holidays and early closes use the exchange calendar.
 
-The sidebar shows suggested ETF mappings and accepts comma-separated overrides. These are static research associations, not current constituent/weight verification. Refresh rereads and validates your local files. Identical data/settings/methodology reuse cached calculations; it is not a remote download button. Changed settings apply only after running again.
+Incomplete intraday sessions are excluded and reported. To preserve indicator continuity, the engine uses the latest contiguous complete intraday block. Partial closing hourly bars are discarded. Hourly history is separate, can provide descriptive RSI with warm-up, and is never upsampled or presented as five-minute timing data.
 
-## Your data and privacy
+Daily and intraday series are reconciled. If they disagree, affected five-minute research is marked unavailable while supported daily research completes. This can happen with free provider auction/correction differences; it does not justify inventing bars or weakening the core validation. All seven requested live-ticker tests completed daily research, but live intraday limitations are documented in the validation report.
 
-Daily files: `AAPL_1d.csv` or `.parquet`, plus `AAPL_1d.json` provenance. Optional intraday: `AAPL_5m.csv` and corresponding metadata. Add similarly named ETF files. Use consistently split-adjusted OHLC and volume, explicit retrieval timestamps, and completed sessions. See [data.md](references/data.md) for the exact contract. Symbols currently support alphanumeric US tickers, not class-share punctuation.
+The interface displays source, actual coverage, last refresh, cache status, research availability, and download/calculation progress. Detailed ZIP exports include `data-access.json` alongside the report and tables.
 
-The server binds only to `127.0.0.1`; telemetry is disabled. There is no AI client, live order routing, option-profit estimator or remote upload. Other users/processes on the same computer may reach localhost; it is not a multi-user authenticated service. Local `data/` and `vault/` are excluded from Git and packaging. Downloaded reports may contain licensed data and must remain private as appropriate.
+Yahoo is a free personal-research source, not an exchange-certified feed or an availability SLA. OHLC uses Yahoo's split-adjusted series with `auto_adjust=False`; dividend-adjusted close and automatic price repair are not used. Corporate-action correctness remains provider asserted. Provider terms and redistribution rights still apply. No raw downloaded market history is shipped or committed.
 
-## Updates, repair and uninstall
+## Research modules
 
-- **Repair:** stop the app, rerun Install. A broken/unsupported virtual environment can be renamed to `.venv-old` before reinstalling; data remains separate.
-- **Update:** back up your data and vault. Extract a new release into a new folder, install it, then copy your own `data/` and `vault/` folders if desired. Never copy `.venv` between folders. Cache hashes include engine code and dependencies, so changed versions recompute safely.
-- **Uninstall:** stop the app, back up any research you want, then delete the extracted RangeForge folder and any shortcut you created. Nothing is registered as a service or scheduled task. Python itself is left installed.
-- **Optional shortcut:** right-click Launch-RangeForge.bat → Show more options → Send to → Desktop (create shortcut). The folder must stay in place.
+RangeIQ: ATR14, ADR20, ranges and directional frequencies. WeekPulse: weekday and weekly distributions. MarketSync: return correlation, exploratory lead–lag and separately gated forward experiments. TimeEdge: complete five-minute timing. WitchWatch: sourced quarterly-expiration studies. Optional bounded RSI/VWAP studies remain available.
 
-## CLI and Agent Skill
+No monthly/month-end module, trade execution, options-profit estimation, AI request or silent synthetic substitution exists. **Synthetic demo** is an explicit separate choice. Manual CSV/Parquet import remains available under **Local file import (advanced)**; its contract is in [references/data.md](references/data.md).
 
-The original engine, skill, scripts, schemas and benchmark suite are preserved. `SKILL.md` is the portable entry point. Copy the repository as a skill folder in an Agent Skills-compatible host and install the Python package into the environment it uses. No host or model subscription is needed for the desktop app.
+## Updates and removal
 
-```bat
-.venv\Scripts\rangeforge.exe --data data\local --symbol AAPL --as-of 2026-12-01T21:00:00Z --modules range,weekly --output report.json
-.venv\Scripts\python.exe -m pytest -q
-```
+Stop the old app. Extract the new ZIP into a different folder and run its installer. To preserve your cache, set `RANGEFORGE_DATA_DIR` to the existing data folder or copy `data/market` into the new release. Never copy a virtual environment between folders. For repair, rerun Install; rename a broken `.venv` before reinstalling if necessary.
 
-For CLI lookback overrides, set `lookback_months` in a config JSON and pass `--config`. The desktop interface and CLI call the same `rangeforge.engine.run` implementation.
+To uninstall, stop the app and delete its extracted folder after backing up desired data. A configured external data folder is left intact. No service or scheduled task is installed. An optional desktop shortcut can point to Launch-RangeForge.bat.
 
-## Validation and comparison
+## Verification, skill and source
 
-See [DESKTOP-VALIDATION.md](DESKTOP-VALIDATION.md) for this release's measured acceptance results. [VALIDATION.md](VALIDATION.md) preserves historical 0.1/0.2 evidence, not a claim that those measurements were rerun unchanged. [BENCHMARK.md](BENCHMARK.md) and [EVALS.md](EVALS.md) preserve the competitor review and evaluation protocol. No “better than competing skills” claim is supported; same-model trials remain unrun and only TA-Lib numerical oracle checks are automated here.
+See [PROVIDER-VALIDATION.md](PROVIDER-VALIDATION.md) for 0.4 acceptance evidence. Historical desktop and benchmark records are preserved separately; they are not claims of fresh testing. The portable [SKILL.md](SKILL.md), shared Python engine, scripts, references and schemas remain organized in this repository.
 
-The desktop uses Python's built-in HTTP server and local HTML/CSS/JavaScript, with no web-framework dependencies or telemetry. Tests exercise actual HTTP requests, origin protection, the shared engine, cache and downloads. Read [remaining research limitations](references/limitations.md) before interpreting any output.
+Tests: `.venv\Scripts\python.exe -m pytest -q`. Optional independent numerical checks use TA-Lib 0.6.8. No claims of profitable predictions or superiority over other research tools are made.
 
-## Repository layout
-
-`app.py` — loopback server · `web/` — browser UI · `src/rangeforge/` — shared engine · `scripts/` — installation, launch, ingestion, validation, packaging · `tests/` — numerical and HTTP regressions · `references/` — methods/data/limitations · `schemas/` — reports · `benchmarks/` — historical reproducible evaluation evidence · `SKILL.md` — portable agent instructions.
-
-Private GitHub publication is intended. No credentials or licensed market data should be committed. Publication is verified only when the current delivery record includes a remote URL and commit. No public license grant is implied.
+Provider references: [yfinance history API](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html) and [upstream history implementation/limits](https://github.com/ranaroussi/yfinance/blob/main/yfinance/scrapers/history.py).

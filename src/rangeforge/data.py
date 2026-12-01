@@ -2,6 +2,7 @@
 from pathlib import Path
 from typing import Protocol
 import json
+import re
 import numpy as np
 import pandas as pd
 import exchange_calendars as xc
@@ -17,12 +18,12 @@ class LocalProvider:
         self.root = Path(root)
 
     def load(self, symbol, interval):
-        if not symbol.isalnum() or interval not in ('1d', '5m'):
+        if not re.fullmatch(r'[A-Z][A-Z0-9]*(?:[.-][A-Z0-9]+)*',symbol) or interval not in ('1d', '5m','1h'):
             raise ValueError('Invalid symbol or interval')
         stem = self.root / f'{symbol}_{interval}'
-        meta = json.loads(stem.with_suffix('.json').read_text())
-        parquet = stem.with_suffix('.parquet')
-        frame = read_parquet(parquet) if parquet.exists() else pd.read_csv(stem.with_suffix('.csv'))
+        meta = json.loads(Path(str(stem)+'.json').read_text())
+        parquet = Path(str(stem)+'.parquet')
+        frame = read_parquet(parquet) if parquet.exists() else pd.read_csv(Path(str(stem)+'.csv'))
         return frame, meta
 
 
@@ -87,8 +88,9 @@ def validate(frame, meta, interval, as_of):
         s = sessions[date]
         if s['close'] > now:
             raise ValueError(f'Incomplete session: {date}')
-        if interval == '5m':
-            expected = pd.date_range(s['open'] + pd.Timedelta(minutes=5), s['close'], freq='5min')
+        if interval in ('5m','1h'):
+            minutes=5 if interval=='5m' else 60
+            expected = pd.date_range(s['open'] + pd.Timedelta(minutes=minutes), s['close'], freq=f'{minutes}min')
             actual=pd.DatetimeIndex(g.timestamp).as_unit('ns')
             if not actual.equals(expected.as_unit('ns')):
                 raise ValueError(f'Missing/off-grid/extended-session candles: {date}')

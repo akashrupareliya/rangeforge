@@ -5,9 +5,11 @@ description: Research historical US equity ranges, weekly behavior, quarterly ex
 
 # RANGEFORGE — Quant Market Intelligence
 
-Requires 64-bit Python 3.11–3.13 and the project's dependencies, plus local CSV/Parquet data with provenance.
+Requires 64-bit Python 3.11–3.13 and the project's dependencies, with automatic Yahoo Finance research downloads (or explicit local CSV/Parquet with provenance).
 
 Run numerical work through the installed `rangeforge` CLI. Do not calculate or invent research results in prose. Routine execution requires zero model/API calls.
+
+For automatic downloads run `python scripts/research_auto.py --symbol GOOGL --output report.json`. The desktop app uses the same provider cache. Configure `RANGEFORGE_DATA_DIR` for persistent storage; no AI credentials are needed. See [provider validation](PROVIDER-VALIDATION.md) for actual coverage limitations.
 
 1. Check input coverage and provenance using [the data contract](references/data.md). Missing data stays missing. Never treat synthetic examples as market evidence.
 2. Run only requested modules, with an explicit timezone-aware `--as-of`. Example:
