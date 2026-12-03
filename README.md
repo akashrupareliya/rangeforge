@@ -1,4 +1,4 @@
-# RangeForge 0.4 — automatic historical research
+# RangeForge 0.5 — range-guided data research
 
 Enter a US stock or ETF ticker and click **Research**. The app downloads missing history from Yahoo Finance, includes applicable benchmark ETFs, caches validated data and calculates research locally. No AI key or model API is used.
 
@@ -52,3 +52,11 @@ See [PROVIDER-VALIDATION.md](PROVIDER-VALIDATION.md) for 0.4 acceptance evidence
 Tests: `.venv\Scripts\python.exe -m pytest -q`. Optional independent numerical checks use TA-Lib 0.6.8. No claims of profitable predictions or superiority over other research tools are made.
 
 Provider references: [yfinance history API](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html) and [upstream history implementation/limits](https://github.com/ranaroussi/yfinance/blob/main/yfinance/scrapers/history.py).
+
+## Range-first acquisition (0.5)
+
+The new `rangeforge.planner.range_plan` uses only completed prior sessions to compute a historical download envelope. Defaults: same-weekday excursions, 80th percentile, plus 0.15 ATR padding. Insufficient weekday samples fall back explicitly to all prior sessions. This is not a calibrated forecast.
+
+`select_contracts` retains only evidenced contracts inside the range and DTE window, with a 24-contract default cap. Missing point-in-time delta is never inferred from moneyness. Historical options selection requires verified compatible price adjustments.
+
+[MarketVault](https://github.com/akashrupareliya/marketvault) provides the new dashboard, selective data ingestion, SDK, API and MCP interfaces around this shared planner. The existing RangeForge desktop remains available. No public market-data archives are redistributed.

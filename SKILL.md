@@ -18,7 +18,7 @@ For automatic downloads run `python scripts/research_auto.py --symbol GOOGL --ou
 4. Report at most five findings that pass the deterministic gate. An empty list is a valid result. Separate descriptive, exploratory and out-of-sample evidence. Include coverage, missing inputs and material limitations.
 5. Optional interpretation: use one compact aggregate payload, aiming for 500–1000 output tokens per ticker; shorter is preferable when there are no useful findings. Never send raw candles to a model by default. Reuse the experiment hash instead of repeating work.
 
-Options context is only absolute delta 0.50–0.65 and 3–7 DTE. Do not fetch chains, claim profitability, issue live signals, execute trades or deploy strategies. Monthly and month-end studies are excluded.
+Use `rangeforge.planner.range_plan` for range-first data acquisition and `select_contracts` for historically evidenced contracts. Defaults are 3–7 DTE and a narrow prior-session range. Apply 0.50–0.65 absolute delta only when point-in-time Greeks exist. MarketVault handles bounded downloads; never silently widen strikes or fetch a full chain. Do not claim profitability, issue live signals, execute trades or deploy strategies. Monthly and month-end studies are excluded.
 
 Installation, runnable examples and test commands: [README](README.md). Do not describe this release as production-certified: review the recorded validation and remaining limitations.
 
