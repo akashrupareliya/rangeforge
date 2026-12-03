@@ -1,6 +1,6 @@
 ---
 name: rangeforge
-description: Research historical US equity ranges, weekly behavior, quarterly expirations and ETF relationships using deterministic local Python. Use for evidence-based AAPL, NVDA or configurable ticker research, not live signals, option pricing or trade execution.
+description: Research historical US equity ranges, weekly behavior, quarterly expirations and ETF relationships using deterministic local Python. Use for configurable US stock or ETF research and narrow weekday strike acquisition plans, not live signals, option pricing or trade execution.
 ---
 
 # RANGEFORGE — Quant Market Intelligence
@@ -8,6 +8,8 @@ description: Research historical US equity ranges, weekly behavior, quarterly ex
 Requires 64-bit Python 3.11–3.13 and the project's dependencies, with automatic Yahoo Finance research downloads (or explicit local CSV/Parquet with provenance).
 
 Run numerical work through the installed `rangeforge` CLI. Do not calculate or invent research results in prose. Routine execution requires zero model/API calls.
+
+When external access is deferred, use existing validated daily bars with `rangeforge.planner.range_plan`; do not invoke automatic downloads. Read [offline planning](references/offline-planning.md) for the input and output contract.
 
 For automatic downloads run `python scripts/research_auto.py --symbol GOOGL --output report.json`. The desktop app uses the same provider cache. Configure `RANGEFORGE_DATA_DIR` for persistent storage; no AI credentials are needed. See [provider validation](PROVIDER-VALIDATION.md) for actual coverage limitations.
 
